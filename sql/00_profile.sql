@@ -1,7 +1,7 @@
 -- 00_profile.sql
 -- Purpose: profile the raw Olist tables before cleaning.
 -- Checks: row counts, duplicate keys, nulls per column, date ranges, status counts.
--- Metric definitions: see docs/metric_definitions.md (added later today).
+-- Metric definitions: see docs/metric_definitions.md
 
 -- ========== raw.orders ==========
 

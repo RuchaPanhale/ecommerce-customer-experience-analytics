@@ -11,8 +11,8 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Step | Status |
 |---|---|
 | Load raw data and profile tables | ✅ |
-| Data quality report | 🔄 In progress |
-| Star schema data model (PostgreSQL to Snowflake) | 📋 Planned |
+| Data quality report | ✅ |
+| Star schema data model (PostgreSQL to Snowflake) | 🔄 In progress |
 | Exploratory data analysis | 📋 Planned |
 | Delivery reliability analysis | 📋 Planned |
 | Late delivery vs review scores (statistical testing) | 📋 Planned |
