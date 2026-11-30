@@ -33,6 +33,58 @@ Only items marked ✅ are finished and verified. Everything else is a plan, not 
 
 *Coming soon. Each finding will include a number and will be traceable to a query or notebook in this repo.*
 
+## Data model
+
+Star schema in PostgreSQL (`analytics` schema), built from cleaned staging views.
+`fact_orders` has one row per order; dimensions describe the customer and the purchase date.
+All 9 automated checks in `sql/03_checks.sql` pass (row counts, unique keys, no orphan keys, order value totals).
+
+```mermaid
+erDiagram
+    DIM_CUSTOMER ||--o{ FACT_ORDERS : "places"
+    DIM_DATE ||--o{ FACT_ORDERS : "purchase date"
+
+    DIM_CUSTOMER {
+        text customer_id PK
+        text customer_unique_id
+        text customer_zip_prefix
+        text customer_city
+        text customer_state
+    }
+
+    DIM_DATE {
+        int date_key PK
+        date full_date
+        int year
+        int month
+        text year_month
+        text weekday
+        bool is_weekend
+        bool in_trend_window
+    }
+
+    FACT_ORDERS {
+        text order_id PK
+        text customer_id FK
+        int purchase_date_key FK
+        text order_status
+        timestamp purchase_ts
+        timestamp delivered_ts
+        date estimated_delivery_date
+        bool is_delivered
+        int delivery_days
+        int days_late
+        bool is_late
+        text late_bucket
+        int item_count
+        numeric order_value
+        numeric freight_value
+        int review_score
+        bool has_review
+        bool has_comment
+    }
+```
+
 ## Tools
 
 | Purpose | Tools |
