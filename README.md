@@ -11,14 +11,17 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Step | Status |
 |---|---|
 | Load raw data and profile tables | ✅ |
-| Data quality report | ✅ |
-| Star schema data model (PostgreSQL to Snowflake) | 🔄 In progress |
+| Data quality report and metric definitions | ✅ |
+| Star schema in PostgreSQL (v1, hand-written SQL) | ✅ |
+| Snowflake raw load (4 tables, COPY INTO, row counts reconciled) | ✅ |
+| dbt models and tests (PostgreSQL and Snowflake) | 📋 Planned |
 | Exploratory data analysis | 📋 Planned |
 | Delivery reliability analysis | 📋 Planned |
 | Late delivery vs review scores (statistical testing) | 📋 Planned |
+| A/B test design (power analysis) | 📋 Planned |
 | Excel impact model | 📋 Planned |
 | Power BI dashboard | 📋 Planned |
-| Findings and recommendation | 📋 Planned |
+| Findings memo and recommendation | 📋 Planned |
 
 Only items marked ✅ are finished and verified. Everything else is a plan, not a result.
 
@@ -89,7 +92,7 @@ erDiagram
 
 | Purpose | Tools |
 |---|---|
-| Database and SQL | PostgreSQL (Docker), DBeaver, Snowflake |
+| Database and SQL | PostgreSQL (Docker), DBeaver, Snowflake (raw layer) |
 | Data analysis and statistics | Python (pandas, SciPy), Jupyter |
 | Data modeling | Star schema with keys, constraints and checks |
 | Business analysis | Excel |
@@ -101,6 +104,7 @@ erDiagram
 ```text
 scripts/      data loading
 sql/          profiling, staging, star schema, checks, analysis queries
+sql/snowflake/  Snowflake setup, raw load and load checks
 notebooks/    EDA and statistics
 excel/        late-delivery impact model
 docs/         data quality report, metric definitions, findings memo, images

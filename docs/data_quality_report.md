@@ -37,3 +37,37 @@ The script also loads the other 5 Kaggle files, but they are not used.
 | order_items | Items with freight_value = 0 | 383 | Kept; treated as free shipping |
 | order_items | Items whose order_id is missing from orders | 0 | No action |
 | orders / order_items | Orders with no items (unavailable 603, canceled 164, created 5, invoiced 2, shipped 1); no delivered order lacks items | 775 | order_value is null for these; they are excluded from delivery metrics anyway |
+
+## 3. Snowflake RAW load (19 Dec 2026)
+
+The 4 tables were loaded into Snowflake (`ECOMMERCE.RAW`) with `COPY INTO` from an internal stage,
+using `sql/snowflake/00_setup_and_load.sql`. Checks are in `sql/snowflake/01_raw_checks.sql`.
+
+### Reconciliation with the PostgreSQL load
+
+| Check | Snowflake | Expected (PostgreSQL) | Match |
+|---|---:|---:|:---:|
+| customers rows | 99,441 | 99,441 | ✅ |
+| orders rows | 99,441 | 99,441 | ✅ |
+| order_items rows | 112,650 | 112,650 | ✅ |
+| order_reviews rows | 99,224 | 99,224 | ✅ |
+| delivered orders with no delivered date | 8 | 8 | ✅ |
+| canceled orders with a delivered date | 6 | 6 | ✅ |
+| nulls in customer unique_id / zip / city / state | 0 | 0 | ✅ |
+| distinct customer_unique_id | 96,096 | 96,096 | ✅ |
+| distinct review_id | 98,410 | 98,410 | ✅ |
+| distinct orders with a review | 98,673 | 98,673 | ✅ |
+
+Review comments containing commas and line breaks loaded correctly
+(file format uses `FIELD_OPTIONALLY_ENCLOSED_BY = '"'`).
+
+### Column type differences between the two raw layers
+
+PostgreSQL raw load (pandas) stored zip prefix as bigint, losing leading zeros, and money as float.
+Snowflake RAW uses VARCHAR and NUMBER(10,2). dbt staging casts explicitly so both warehouses match.
+
+| Column | PostgreSQL raw | Snowflake RAW |
+|---|---|---|
+| customer_zip_code_prefix | bigint (leading zeros lost) | VARCHAR (23,995 zips start with 0) |
+| price, freight_value | double precision (float) | NUMBER(10,2) |
+| date columns | text | TIMESTAMP_NTZ |
