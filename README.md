@@ -106,6 +106,7 @@ erDiagram
 scripts/      data loading
 sql/          profiling, staging, star schema, checks, analysis queries
 sql/snowflake/  Snowflake setup, raw load and load checks
+dbt/          dbt project: sources and staging models (version 2 of the SQL pipeline)
 notebooks/    EDA and statistics
 excel/        late-delivery impact model
 docs/         data quality report, metric definitions, findings memo, images
