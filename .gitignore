@@ -3,5 +3,6 @@ data/raw/
 .env
 *.pbix
 .ipynb_checkpoints/
-.DS_Storedata/processed/
+.DS_Store
 data/processed/
+logs/
