@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw                 # the name you use in source('raw', ...)
+    description: "Olist CSVs loaded as-is (PostgreSQL: scripts/load_raw.py; Snowflake: COPY INTO). Never edited."
+    schema: raw               # the actual schema in the database
+    tables:
+      - name: orders
+        description: "One row per order: status, purchase date, delivered date, promised (estimated) date."
+      - name: order_items
+        description: "One row per item in an order: price and freight in R$."
+      - name: order_reviews
+        description: "One row per review (1-5 score). Some orders have 2-3 reviews; review_id is not unique."
+      - name: customers
+        description: "One row per order's customer record. customer_unique_id is the real person."

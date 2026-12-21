@@ -14,7 +14,7 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Data quality report and metric definitions | ✅ |
 | Star schema in PostgreSQL (v1, hand-written SQL) | ✅ |
 | Snowflake raw load (4 tables, COPY INTO, row counts reconciled) | ✅ |
-| dbt models and tests (PostgreSQL and Snowflake) | 📋 Planned |
+| dbt models and tests (PostgreSQL and Snowflake) |  🔄 In progress (staging models on PostgreSQL done) |
 | Exploratory data analysis | 📋 Planned |
 | Delivery reliability analysis | 📋 Planned |
 | Late delivery vs review scores (statistical testing) | 📋 Planned |
@@ -93,6 +93,7 @@ erDiagram
 | Purpose | Tools |
 |---|---|
 | Database and SQL | PostgreSQL (Docker), DBeaver, Snowflake (raw layer) |
+| Data transformation (ELT) | dbt Core (PostgreSQL adapter) |
 | Data analysis and statistics | Python (pandas, SciPy), Jupyter |
 | Data modeling | Star schema with keys, constraints and checks |
 | Business analysis | Excel |
