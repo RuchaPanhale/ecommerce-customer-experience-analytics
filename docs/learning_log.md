@@ -10,3 +10,8 @@
 - Learned: dbt is the T in ELT; a model is just a SELECT, and dbt adds CREATE VIEW/TABLE and the build order; source() points to raw tables, ref() to other models (builds the dependency graph); staging = views.
 - Set up dbt Core 1.12.8 + dbt-postgres 1.11.0 (pinned); profiles.yml lives in ~/.dbt with the password from PGPASSWORD; fixed an SSL certificate install error with certifi.
 - Rebuilt the 4 staging views as dbt models; all match v1 row for row (EXCEPT = 0 rows), incl. one review per order (98,673) and restored zips (23,995 start with 0).
+
+## 21 Dec 2026 – dbt part 2: star schema models and tests
+- Built dim_customer, dim_date and fact_orders as dbt table models using ref(); fact_orders sums items to one row per order BEFORE joining, and LEFT JOINs keep orders with no items or review.
+- dbt tables have no PK/FK constraints, so tests replace them: 18 generic tests (unique, not_null, relationships, accepted_values) + 5 singular tests ported from 03_checks.sql. A test returns the bad rows; 0 rows = pass.
+- Broke a test on purpose (96470 -> 96471): read FAIL 1, ran the compiled SQL to see the actual value, fixed it. `dbt build` = 30/30 pass; matches v1 with 0 differences.

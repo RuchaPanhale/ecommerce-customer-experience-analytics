@@ -32,4 +32,6 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   olist_dbt:
     staging:
-      +materialized: view   # staging models become views (like v1), always fresh, nothing stored
+      +materialized: view    # light cleaning, always fresh
+    marts:
+      +materialized: table   # star schema: stored, fast to read many times

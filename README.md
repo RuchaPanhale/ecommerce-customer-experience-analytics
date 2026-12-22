@@ -14,7 +14,7 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Data quality report and metric definitions | ✅ |
 | Star schema in PostgreSQL (v1, hand-written SQL) | ✅ |
 | Snowflake raw load (4 tables, COPY INTO, row counts reconciled) | ✅ |
-| dbt models and tests (PostgreSQL and Snowflake) |  🔄 In progress (staging models on PostgreSQL done) |
+| dbt models and tests (PostgreSQL and Snowflake) |  🔄 In progress (PostgreSQL done: 7 models, 23 tests pass; Snowflake next) |
 | Exploratory data analysis | 📋 Planned |
 | Delivery reliability analysis | 📋 Planned |
 | Late delivery vs review scores (statistical testing) | 📋 Planned |
@@ -41,6 +41,11 @@ Only items marked ✅ are finished and verified. Everything else is a plan, not 
 Star schema in PostgreSQL (`analytics` schema), built from cleaned staging views.
 `fact_orders` has one row per order; dimensions describe the customer and the purchase date.
 All 9 automated checks in `sql/03_checks.sql` pass (row counts, unique keys, no orphan keys, order value totals).
+
+Version 2 of the pipeline is built with dbt (`dbt/`): 4 staging views and 3 star-schema tables,
+protected by 23 dbt tests (unique and not-null keys, relationships, accepted values, and 5 business-rule
+checks ported from v1). `dbt build` passes 30/30, and the output matches v1 with 0 differences
+(`sql/04_dbt_vs_v1_checks.sql`).
 
 ```mermaid
 erDiagram
@@ -106,7 +111,7 @@ erDiagram
 scripts/      data loading
 sql/          profiling, staging, star schema, checks, analysis queries
 sql/snowflake/  Snowflake setup, raw load and load checks
-dbt/          dbt project: sources and staging models (version 2 of the SQL pipeline)
+dbt/          dbt project: sources, staging views, star-schema marts and tests (version 2 of the SQL pipeline)
 notebooks/    EDA and statistics
 excel/        late-delivery impact model
 docs/         data quality report, metric definitions, findings memo, images
