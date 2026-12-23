@@ -119,3 +119,4 @@ websocket-client==1.9.2
 widgetsnbextension==4.0.16
 dbt-core==1.12.8
 dbt-postgres==1.11.0
+dbt-snowflake==1.12.6

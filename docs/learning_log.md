@@ -15,3 +15,8 @@
 - Built dim_customer, dim_date and fact_orders as dbt table models using ref(); fact_orders sums items to one row per order BEFORE joining, and LEFT JOINs keep orders with no items or review.
 - dbt tables have no PK/FK constraints, so tests replace them: 18 generic tests (unique, not_null, relationships, accepted_values) + 5 singular tests ported from 03_checks.sql. A test returns the bad rows; 0 rows = pass.
 - Broke a test on purpose (96470 -> 96471): read FAIL 1, ran the compiled SQL to see the actual value, fixed it. `dbt build` = 30/30 pass; matches v1 with 0 differences.
+
+## 22 Dec 2026 – dbt on Snowflake, lineage and docs
+- Ran the same dbt project on Snowflake (`--target snowflake`): 30/30 pass; key numbers identical to PostgreSQL (99,441 orders, 96,470 delivered, R$13,591,643.70).
+- Set up key-pair authentication (private key stays on my Mac, public key registered in Snowflake). Debugged "JWT token is invalid": dbt must use the user's LOGIN_NAME (my email), not the user name.
+- SQL dialects differ: made dim_date portable with {% if target.type == 'snowflake' %} (generator vs generate_series, dayofweekiso vs isodow). Lineage = build order (ref/source); foreign keys = how tables join, checked by relationships tests.

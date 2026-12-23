@@ -14,7 +14,7 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Data quality report and metric definitions | ✅ |
 | Star schema in PostgreSQL (v1, hand-written SQL) | ✅ |
 | Snowflake raw load (4 tables, COPY INTO, row counts reconciled) | ✅ |
-| dbt models and tests (PostgreSQL and Snowflake) |  🔄 In progress (PostgreSQL done: 7 models, 23 tests pass; Snowflake next) |
+| dbt models and tests (PostgreSQL and Snowflake) | ✅ |
 | Exploratory data analysis | 📋 Planned |
 | Delivery reliability analysis | 📋 Planned |
 | Late delivery vs review scores (statistical testing) | 📋 Planned |
@@ -93,14 +93,51 @@ erDiagram
     }
 ```
 
+## ELT pipeline
+
+Raw CSVs are loaded as-is into the warehouse, then transformed inside it with dbt (ELT).
+The same dbt project runs on PostgreSQL (local development) and Snowflake (cloud).
+
+```mermaid
+flowchart LR
+    A[Kaggle CSVs] -->|scripts/load_raw.py| B[(PostgreSQL raw)]
+    A -->|COPY INTO| C[(Snowflake RAW)]
+    B --> D[dbt staging views<br/>stg_*]
+    C --> D
+    D --> E[dbt marts<br/>dim_customer, dim_date, fact_orders]
+    E --> F[23 dbt tests]
+    E --> G[Analysis: SQL, pandas, Excel, Power BI]
+```
+
+dbt lineage (models only):
+
+![dbt lineage graph](docs/images/dbt_lineage.png)
+
+| Check | PostgreSQL | Snowflake |
+|---|---:|---:|
+| `dbt build` (7 models + 23 tests) | 30/30 pass | 30/30 pass |
+| Orders / delivered / with a review | 99,441 / 96,470 / 98,673 | 99,441 / 96,470 / 98,673 |
+| Total order value | R$13,591,643.70 | R$13,591,643.70 |
+
+Evidence: `sql/04_dbt_vs_v1_checks.sql` (dbt vs hand-written v1) and `sql/snowflake/02_dbt_checks.sql` (Snowflake vs PostgreSQL).
+
+### How to run
+
+1. Download the Olist dataset from Kaggle into `data/raw/`.
+2. Start PostgreSQL (Docker, port 5434) and load raw data: `python scripts/load_raw.py`.
+3. For Snowflake: run `sql/snowflake/00_setup_and_load.sql` in Snowsight.
+4. Install packages: `pip install -r requirements.txt`.
+5. Create `~/.dbt/profiles.yml` with a `dev` (PostgreSQL) and a `snowflake` target. Passwords and key passphrases come from environment variables (`PGPASSWORD`, `SNOWFLAKE_PRIVATE_KEY_PASSPHRASE`); Snowflake uses key-pair authentication. Nothing secret is stored in this repo.
+6. From `dbt/`: `dbt build` (PostgreSQL) or `dbt build --target snowflake`.
+
 ## Tools
 
 | Purpose | Tools |
 |---|---|
-| Database and SQL | PostgreSQL (Docker), DBeaver, Snowflake (raw layer) |
-| Data transformation (ELT) | dbt Core (PostgreSQL adapter) |
+| Database and SQL | PostgreSQL (Docker), DBeaver, Snowflake |
+| Data transformation (ELT) | dbt Core (PostgreSQL and Snowflake adapters) |
 | Data analysis and statistics | Python (pandas, SciPy), Jupyter |
-| Data modeling | Star schema with keys, constraints and checks |
+| Data modeling | Star schema with keys, constraints, checks and dbt tests |
 | Business analysis | Excel |
 | Dashboard | Power BI |
 | Version control | Git, GitHub |
