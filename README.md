@@ -15,8 +15,8 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Star schema in PostgreSQL (v1, hand-written SQL) | ✅ |
 | Snowflake raw load (4 tables, COPY INTO, row counts reconciled) | ✅ |
 | dbt models and tests (PostgreSQL and Snowflake) | ✅ |
-| Exploratory data analysis | 📋 Planned |
-| Delivery reliability analysis | 📋 Planned |
+| Exploratory data analysis | ✅ |
+| Delivery reliability analysis | ✅ |
 | Late delivery vs review scores (statistical testing) | 📋 Planned |
 | A/B test design (power analysis) | 📋 Planned |
 | Excel impact model | 📋 Planned |
@@ -34,7 +34,13 @@ Only items marked ✅ are finished and verified. Everything else is a plan, not 
 
 ## Key findings
 
-*Coming soon. Each finding will include a number and will be traceable to a query or notebook in this repo.*
+**Delivery reliability** (`notebooks/01_eda.ipynb`, `sql/q1_delivery.sql`):
+
+1. **93.2% of delivered orders arrive on time.** Of 96,470 delivered orders, 6,534 (6.8%) arrived after the promised date, and 43.8% of those were 8 or more days late.
+2. **Reliability varies by region.** Among states with at least 500 delivered orders, on-time rates range from 82.6% (MA) to 96.0% (PR). RJ has the most late orders relative to its size: 1,495 late out of 12,350 (87.9% on time).
+3. **Promised dates are heavily padded.** Every state's promise is 8.7 to 20.7 days longer than actual delivery on average; states with the most padding have the highest on-time rates, so the on-time rate partly reflects how cautious the promise is.
+
+*More findings (late delivery vs review scores, business impact) in progress.*
 
 ## Data model
 

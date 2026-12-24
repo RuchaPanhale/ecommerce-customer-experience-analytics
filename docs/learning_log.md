@@ -20,3 +20,8 @@
 - Ran the same dbt project on Snowflake (`--target snowflake`): 30/30 pass; key numbers identical to PostgreSQL (99,441 orders, 96,470 delivered, R$13,591,643.70).
 - Set up key-pair authentication (private key stays on my Mac, public key registered in Snowflake). Debugged "JWT token is invalid": dbt must use the user's LOGIN_NAME (my email), not the user name.
 - SQL dialects differ: made dim_date portable with {% if target.type == 'snowflake' %} (generator vs generate_series, dayofweekiso vs isodow). Lineage = build order (ref/source); foreign keys = how tables join, checked by relationships tests.
+
+## 23 Dec 2026 – EDA and delivery reliability
+- pandas: read_sql from PostgreSQL, merge (= JOIN), boolean filtering (= WHERE), resample by month, value_counts(normalize=True), describe/quantile; sum of a True/False column = count, mean = rate. Secrets via a gitignored .env file.
+- Skewed data: order value median R$86.90 vs mean R$137.75; delivery time median 10 vs mean 12.5 days -> use the median for "typical", sums for totals.
+- Delivery KPIs in SQL: on-time rate 93.2% with counts next to every rate; median with percentile_cont; window function sum(count(*)) over (); flagged small states (<500 orders). Found that the on-time rate depends on how padded the promise is.
