@@ -120,3 +120,4 @@ widgetsnbextension==4.0.16
 dbt-core==1.12.8
 dbt-postgres==1.11.0
 dbt-snowflake==1.12.6
+statsmodels==0.15.0

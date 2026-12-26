@@ -25,3 +25,8 @@
 - pandas: read_sql from PostgreSQL, merge (= JOIN), boolean filtering (= WHERE), resample by month, value_counts(normalize=True), describe/quantile; sum of a True/False column = count, mean = rate. Secrets via a gitignored .env file.
 - Skewed data: order value median R$86.90 vs mean R$137.75; delivery time median 10 vs mean 12.5 days -> use the median for "typical", sums for totals.
 - Delivery KPIs in SQL: on-time rate 93.2% with counts next to every rate; median with percentile_cont; window function sum(count(*)) over (); flagged small states (<500 orders). Found that the on-time rate depends on how padded the promise is.
+
+## 24-25 Dec 2026 – Statistics: late vs on-time reviews
+- Ratings are ordinal and J-shaped, so I used Mann-Whitney U (median 1 vs 5; P(on-time higher) = 0.82; rank-biserial 0.64, large). Paired data would need Wilcoxon signed-rank instead. Learned data levels: nominal, ordinal, interval, ratio.
+- Two-proportion z-test with 95% CI: bad-review rate 62.4% vs 9.3%, gap 53.2 pts (CI 51.9-54.3), 6.7x. p-value = "could this be luck?"; CI = "how precise?"; effect size = "how big?". Big samples make almost everything significant, so effect size matters most.
+- Staircase (dose-response): 9% -> 32% -> 68% -> ~80% bad reviews as delay grows. Robustness: gap holds in all 20 states with >= 50 late orders. Still "associated with", not "causes". Added docs/stats_cheat_sheet.md.

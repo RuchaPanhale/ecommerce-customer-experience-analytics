@@ -17,7 +17,7 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | dbt models and tests (PostgreSQL and Snowflake) | ✅ |
 | Exploratory data analysis | ✅ |
 | Delivery reliability analysis | ✅ |
-| Late delivery vs review scores (statistical testing) | 📋 Planned |
+| Late delivery vs review scores (statistical testing) | ✅ |
 | A/B test design (power analysis) | 📋 Planned |
 | Excel impact model | 📋 Planned |
 | Power BI dashboard | 📋 Planned |
@@ -33,6 +33,14 @@ Only items marked ✅ are finished and verified. Everything else is a plan, not 
 4. If late deliveries fell, how many bad reviews might be avoided, and how much order value is affected?
 
 ## Key findings
+
+**Main finding: late delivery vs reviews** (`notebooks/02_statistics.ipynb`):
+
+Late delivery is strongly **associated with** bad reviews. Among 95,824 delivered orders with a review, late orders had a 62.4% bad-review rate (score 1–2) vs 9.3% for on-time orders: a gap of 53.2 percentage points (95% CI 51.9 to 54.3), or 6.7× higher (two-proportion z-test, p < 0.001). The median score is 1 for late orders vs 5 for on-time orders (Mann-Whitney U, rank-biserial effect size 0.64, large).
+
+- **The longer the delay, the worse the reviews:** the bad-review rate is 32.1% at 1–3 days late, 67.7% at 4–7 days, and about 80% at 8+ days.
+- **It holds within every state** with at least 50 late orders (20 states): late orders had 42.7 to 62.4 points more bad reviews.
+- **Limitation:** this is observational data, so it shows association, not cause. Product type or seller could affect both lateness and reviews; an A/B test design to test causation is in progress.
 
 **Delivery reliability** (`notebooks/01_eda.ipynb`, `sql/q1_delivery.sql`):
 
