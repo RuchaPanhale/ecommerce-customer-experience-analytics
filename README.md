@@ -18,7 +18,7 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Exploratory data analysis | ✅ |
 | Delivery reliability analysis | ✅ |
 | Late delivery vs review scores (statistical testing) | ✅ |
-| A/B test design (power analysis) | 📋 Planned |
+| A/B test design (power analysis) | ✅ Design only (not run) |
 | Excel impact model | 📋 Planned |
 | Power BI dashboard | 📋 Planned |
 | Findings memo and recommendation | 📋 Planned |
@@ -42,13 +42,19 @@ Late delivery is strongly **associated with** bad reviews. Among 95,824 delivere
 - **It holds within every state** with at least 50 late orders (20 states): late orders had 42.7 to 62.4 points more bad reviews.
 - **Limitation:** this is observational data, so it shows association, not cause. Product type or seller could affect both lateness and reviews; an A/B test design to test causation is in progress.
 
+![Days-late staircase: bad-review rate and average score by days late](results/05_days_late_staircase.png)
+
 **Delivery reliability** (`notebooks/01_eda.ipynb`, `sql/q1_delivery.sql`):
 
 1. **93.2% of delivered orders arrive on time.** Of 96,470 delivered orders, 6,534 (6.8%) arrived after the promised date, and 43.8% of those were 8 or more days late.
 2. **Reliability varies by region.** Among states with at least 500 delivered orders, on-time rates range from 82.6% (MA) to 96.0% (PR). RJ, the second-largest market, has the second-highest number of late orders (1,495 of 12,350, 87.9% on time), after SP (1,820 of 40,494).
 3. **Promised dates are heavily padded.** Every state's promise is 8.7 to 20.7 days longer than actual delivery on average; states with the most padding have the highest on-time rates, so the on-time rate partly reflects how cautious the promise is.
 
-*More findings (late delivery vs review scores, business impact) in progress.*
+**Proposed A/B test (design only, not run)** (`notebooks/03_ab_test_design.ipynb`):
+
+Because the findings above are observational, the notebook designs an experiment to test whether a more cautious delivery promise reduces bad reviews: customers (`customer_unique_id`) are randomized 50/50 to today's estimated date or one about 3 days later; the primary metric is the bad-review rate, with conversion as a guardrail. A power analysis (baseline 12.8%, about 159 eligible orders per day, alpha 0.05, power 0.8) shows that detecting the realistic effect of about 0.4-0.5 percentage points would take roughly 2.4 years, so the test should target high-lateness regions where the effect per order is larger.
+
+*More findings (business impact, dashboard) in progress.*
 
 ## Data model
 

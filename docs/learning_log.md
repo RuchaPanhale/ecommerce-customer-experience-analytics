@@ -30,3 +30,8 @@
 - Ratings are ordinal and J-shaped, so I used Mann-Whitney U (median 1 vs 5; P(on-time higher) = 0.82; rank-biserial 0.64, large). Paired data would need Wilcoxon signed-rank instead. Learned data levels: nominal, ordinal, interval, ratio.
 - Two-proportion z-test with 95% CI: bad-review rate 62.4% vs 9.3%, gap 53.2 pts (CI 51.9-54.3), 6.7x. p-value = "could this be luck?"; CI = "how precise?"; effect size = "how big?". Big samples make almost everything significant, so effect size matters most.
 - Staircase (dose-response): 9% -> 32% -> 68% -> ~80% bad reviews as delay grows. Robustness: gap holds in all 20 states with >= 50 late orders. Still "associated with", not "causes". Added docs/stats_cheat_sheet.md.
+
+## 25 Dec 2026 – A/B test design and power analysis
+- Randomization makes groups alike on average in everything except the change, which is why experiments can show cause; observational data can't. Randomize by customer (customer_unique_id), not order.
+- One primary metric (bad-review rate) decided in advance; secondary metrics are reported only; a guardrail (conversion) must not get worse. H0 = no difference, H1 = different (two-sided).
+- Power analysis: baseline 12.8%, 159 orders/day, alpha 0.05, power 0.8. A realistic ~0.4-pt effect needs ~138k orders (~2.4 years); 1 pt ~7 months. Halving the MDE ~4x the sample. Pitfalls: peeking, sample ratio mismatch, novelty effect, review delay.
