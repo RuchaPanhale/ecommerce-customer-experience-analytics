@@ -19,7 +19,7 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Delivery reliability analysis | ✅ |
 | Late delivery vs review scores (statistical testing) | ✅ |
 | A/B test design (power analysis) | ✅ Design only (not run) |
-| Excel impact model | 📋 Planned |
+| Excel impact model | ✅ |
 | Power BI dashboard | 📋 Planned |
 | Findings memo and recommendation | 📋 Planned |
 
@@ -53,6 +53,8 @@ Late delivery is strongly **associated with** bad reviews. Among 95,824 delivere
 **Proposed A/B test (design only, not run)** (`notebooks/03_ab_test_design.ipynb`):
 
 Because the findings above are observational, the notebook designs an experiment to test whether a more cautious delivery promise reduces bad reviews: customers (`customer_unique_id`) are randomized 50/50 to today's estimated date or one about 3 days later; the primary metric is the bad-review rate, with conversion as a guardrail. A power analysis (baseline 12.8%, about 159 eligible orders per day, alpha 0.05, power 0.8) shows that detecting the realistic effect of about 0.4-0.5 percentage points would take roughly 2.4 years, so the test should target high-lateness regions where the effect per order is larger.
+
+- **Impact estimate (Excel):** Based on 2017 volume (2,384 late orders), cutting late deliveries by 10% / 25% / 50% is estimated to avoid about 127 / 317 / 634 bad reviews a year, with R$35.6k / R$89.0k / R$178.1k of orders arriving on time instead of late. This is an estimate from observational data, not a forecast; assumptions and limitations are listed in `excel/late_delivery_impact.xlsx` (Model sheet).
 
 *More findings (business impact, dashboard) in progress.*
 

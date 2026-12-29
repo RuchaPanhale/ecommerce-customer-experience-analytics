@@ -35,3 +35,7 @@
 - Randomization makes groups alike on average in everything except the change, which is why experiments can show cause; observational data can't. Randomize by customer (customer_unique_id), not order.
 - One primary metric (bad-review rate) decided in advance; secondary metrics are reported only; a guardrail (conversion) must not get worse. H0 = no difference, H1 = different (two-sided).
 - Power analysis: baseline 12.8%, 159 orders/day, alpha 0.05, power 0.8. A realistic ~0.4-pt effect needs ~138k orders (~2.4 years); 1 pt ~7 months. Halving the MDE ~4x the sample. Pitfalls: peeking, sample ratio mismatch, novelty effect, review delay.
+
+- 26 Dec: Watched Excel basics (conditional formatting, pivots, formulas, lookups); exported an order-level extract and a month x bucket summary CSV; imported into Excel with Power Query so text buckets did not turn into dates.
+- 27 Dec: Built Data sheet (bad-review rate, small-sample flag, conditional formatting), Pivot (calculated-field rate, month slicer) and Lookup sheet (SUMIFS, XLOOKUP, INDEX/MATCH, COUNTIFS, data validation); all bucket numbers match SQL and pandas.
+- 28 Dec: Built the Model sheet: named assumption cells, impact formulas, What-If Data Table (10/25/50%), Goal Seek (about 39.5% fewer late deliveries for 500 fewer bad reviews a year) and a limitations block.
