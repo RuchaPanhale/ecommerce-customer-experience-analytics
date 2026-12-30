@@ -2,8 +2,6 @@
 
 **Do late deliveries lead to bad reviews, and what is that costing the business?**
 
-🔄 **Status: In progress** (started November 2026)
-
 This project analyzes about 100,000 real orders (2016–2018) from an online marketplace to measure how reliable delivery is, whether late deliveries are associated with worse review scores, and what that may cost the business. It links three things: delivery performance → customer reviews → business impact.
 
 ## Project status
@@ -18,10 +16,10 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Exploratory data analysis | ✅ |
 | Delivery reliability analysis | ✅ |
 | Late delivery vs review scores (statistical testing) | ✅ |
-| A/B test design (power analysis) | ✅ Design only (not run) |
+| A/B test design (power analysis) | ✅ Design only |
 | Excel impact model | ✅ |
 | Power BI dashboard | ✅ |
-| Findings memo and recommendation | 📋 Planned |
+| Findings memo and recommendation | In progress |
 
 Only items marked ✅ are finished and verified. Everything else is a plan, not a result.
 
@@ -40,14 +38,9 @@ Late delivery is strongly **associated with** bad reviews. Among 95,824 delivere
 
 - **The longer the delay, the worse the reviews:** the bad-review rate is 32.1% at 1–3 days late, 67.7% at 4–7 days, and about 80% at 8+ days.
 - **It holds within every state** with at least 50 late orders (20 states): late orders had 42.7 to 62.4 points more bad reviews.
-- **Limitation:** this is observational data, so it shows association, not cause. Product type or seller could affect both lateness and reviews; an A/B test design to test causation is in progress.
+- **Limitation:** this is observational data, so it shows association, not cause. Product type or seller could affect both lateness and reviews; an A/B test design to test this is described below.
 
 ![Days-late staircase: bad-review rate and average score by days late](results/05_days_late_staircase.png)
-
-### Dashboard (Power BI)
-![Power BI dashboard](docs/images/powerbi_dashboard.png)
-
-Built in the Power BI service (browser) on the dbt star schema (fact_orders, dim_customer, dim_date): Power Query type checks, many-to-one relationships, DAX measures (delivered orders, on-time rate, bad-review rate) validated against SQL, and slicers for month and state.
 
 **Delivery reliability** (`notebooks/01_eda.ipynb`, `sql/q1_delivery.sql`):
 
@@ -59,9 +52,15 @@ Built in the Power BI service (browser) on the dbt star schema (fact_orders, dim
 
 Because the findings above are observational, the notebook designs an experiment to test whether a more cautious delivery promise reduces bad reviews: customers (`customer_unique_id`) are randomized 50/50 to today's estimated date or one about 3 days later; the primary metric is the bad-review rate, with conversion as a guardrail. A power analysis (baseline 12.8%, about 159 eligible orders per day, alpha 0.05, power 0.8) shows that detecting the realistic effect of about 0.4-0.5 percentage points would take roughly 2.4 years, so the test should target high-lateness regions where the effect per order is larger.
 
-- **Impact estimate (Excel):** Based on 2017 volume (2,384 late orders), cutting late deliveries by 10% / 25% / 50% is estimated to avoid about 127 / 317 / 634 bad reviews a year, with R$35.6k / R$89.0k / R$178.1k of orders arriving on time instead of late. This is an estimate from observational data, not a forecast; assumptions and limitations are listed in `excel/late_delivery_impact.xlsx` (Model sheet).
+**Business impact (Excel)** (`excel/late_delivery_impact.xlsx`):
 
-*More findings (business impact, dashboard) in progress.*
+Based on 2017 volume (2,384 late orders), cutting late deliveries by 10% / 25% / 50% is estimated to avoid about 127 / 317 / 634 bad reviews a year, with R$35.6k / R$89.0k / R$178.1k of orders arriving on time instead of late. This is an estimate from observational data, not a forecast; assumptions and limitations are listed in the Model sheet.
+
+**Dashboard (Power BI):**
+
+![Power BI dashboard](docs/images/powerbi_dashboard.png)
+
+Built in the Power BI service (browser) on the dbt star schema (fact_orders, dim_customer, dim_date): Power Query type checks, many-to-one relationships, DAX measures (delivered orders, on-time rate, bad-review rate) validated against SQL, and slicers for month and state.
 
 ## Data model
 
@@ -92,7 +91,7 @@ erDiagram
         date full_date
         int year
         int month
-        text year_month
+        date year_month
         text weekday
         bool is_weekend
         bool in_trend_window
@@ -163,10 +162,10 @@ Evidence: `sql/04_dbt_vs_v1_checks.sql` (dbt vs hand-written v1) and `sql/snowfl
 |---|---|
 | Database and SQL | PostgreSQL (Docker), DBeaver, Snowflake |
 | Data transformation (ELT) | dbt Core (PostgreSQL and Snowflake adapters) |
-| Data analysis and statistics | Python (pandas, SciPy), Jupyter |
+| Data analysis and statistics | Python (pandas, SciPy, statsmodels, matplotlib), Jupyter |
 | Data modeling | Star schema with keys, constraints, checks and dbt tests |
-| Business analysis | Excel |
-| Dashboard | Power BI |
+| Business analysis | Excel (Power Query, pivot tables, XLOOKUP, SUMIFS, What-If analysis) |
+| Dashboard | Power BI (Power Query, DAX measures, star-schema relationships) |
 | Version control | Git, GitHub |
 
 ## Repository structure
