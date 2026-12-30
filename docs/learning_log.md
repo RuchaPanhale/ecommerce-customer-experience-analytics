@@ -39,3 +39,5 @@
 - 26 Dec: Watched Excel basics (conditional formatting, pivots, formulas, lookups); exported an order-level extract and a month x bucket summary CSV; imported into Excel with Power Query so text buckets did not turn into dates.
 - 27 Dec: Built Data sheet (bad-review rate, small-sample flag, conditional formatting), Pivot (calculated-field rate, month slicer) and Lookup sheet (SUMIFS, XLOOKUP, INDEX/MATCH, COUNTIFS, data validation); all bucket numbers match SQL and pandas.
 - 28 Dec: Built the Model sheet: named assumption cells, impact formulas, What-If Data Table (10/25/50%), Goal Seek (about 39.5% fewer late deliveries for 500 fewer bad reviews a year) and a limitations block.
+
+- 29 Dec: Built the Power BI dashboard in the browser: loaded the star schema, fixed zip code types (leading zeros), set many-to-one single-direction relationships, wrote DAX measures and validated them against SQL (found and fixed a BLANK <= 2 bug), sorted buckets with a calculated column, added trend, state chart and slicers.

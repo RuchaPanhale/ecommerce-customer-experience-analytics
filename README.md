@@ -20,7 +20,7 @@ This project analyzes about 100,000 real orders (2016–2018) from an online mar
 | Late delivery vs review scores (statistical testing) | ✅ |
 | A/B test design (power analysis) | ✅ Design only (not run) |
 | Excel impact model | ✅ |
-| Power BI dashboard | 📋 Planned |
+| Power BI dashboard | ✅ |
 | Findings memo and recommendation | 📋 Planned |
 
 Only items marked ✅ are finished and verified. Everything else is a plan, not a result.
@@ -43,6 +43,11 @@ Late delivery is strongly **associated with** bad reviews. Among 95,824 delivere
 - **Limitation:** this is observational data, so it shows association, not cause. Product type or seller could affect both lateness and reviews; an A/B test design to test causation is in progress.
 
 ![Days-late staircase: bad-review rate and average score by days late](results/05_days_late_staircase.png)
+
+### Dashboard (Power BI)
+![Power BI dashboard](docs/images/powerbi_dashboard.png)
+
+Built in the Power BI service (browser) on the dbt star schema (fact_orders, dim_customer, dim_date): Power Query type checks, many-to-one relationships, DAX measures (delivered orders, on-time rate, bad-review rate) validated against SQL, and slicers for month and state.
 
 **Delivery reliability** (`notebooks/01_eda.ipynb`, `sql/q1_delivery.sql`):
 
