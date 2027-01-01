@@ -41,3 +41,5 @@
 - 28 Dec: Built the Model sheet: named assumption cells, impact formulas, What-If Data Table (10/25/50%), Goal Seek (about 39.5% fewer late deliveries for 500 fewer bad reviews a year) and a limitations block.
 
 - 29 Dec: Built the Power BI dashboard in the browser: loaded the star schema, fixed zip code types (leading zeros), set many-to-one single-direction relationships, wrote DAX measures and validated them against SQL (found and fixed a BLANK <= 2 bug), sorted buckets with a calculated column, added trend, state chart and slicers.
+
+- 30-31 Dec: Redesigned the Power BI dashboard: theme and sidebar layout, CALCULATE comparison measures (bad-review rate on time vs late), Azure Maps state map (fixed ambiguous state codes by adding the country), orders vs on-time combo chart, 100% stacked review-score mix, year slicer.

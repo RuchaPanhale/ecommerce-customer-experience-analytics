@@ -60,7 +60,7 @@ Based on 2017 volume (2,384 late orders), cutting late deliveries by 10% / 25% /
 
 ![Power BI dashboard](docs/images/powerbi_dashboard.png)
 
-Built in the Power BI service (browser) on the dbt star schema (fact_orders, dim_customer, dim_date): Power Query type checks, many-to-one relationships, DAX measures (delivered orders, on-time rate, bad-review rate) validated against SQL, and slicers for month and state.
+Built in the Power BI service (browser) on the dbt star schema (fact_orders, dim_customer, dim_date): Power Query type checks, many-to-one relationships, DAX measures validated against SQL (including a fix for blank review scores), a Brazil state map with tooltips, an orders vs on-time combo chart, a review-score mix, and slicers for state, year and month.
 
 ## Data model
 
